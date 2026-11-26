@@ -1,0 +1,19 @@
+  name: Flujo de Practica de IC
+
+  on: push
+
+  jobs:
+    compilar:
+      runs-on: ubuntu-lastest
+
+      steps:
+        - name: Configurar JDK
+          users: actions/setup-java@v4
+          with:
+            java-version: '25'
+            distrion: 'temurin'
+
+        - name: Compilar con javac
+          run: |
+            mkdir compilados
+            javac -d compilados fuentes/com/iescastelas/*.java
